@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <meta
+      name="description"
+      content="Discover Alder House, a collection of thoughtfully designed homes made for a more considered way of living."
+    />
+    <title>Alder House — A quieter kind of extraordinary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: "#f5f3ed",
+              ink: "#252923",
+              moss: "#485344",
+              clay: "#b27652",
+            },
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+              display: ["Manrope", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f3ed;
+        --ink: #252923;
+        --moss: #485344;
+        --clay: #b27652;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--paper);
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html.is-loading,
+      html.is-loading body {
+        overflow: hidden;
+      }
+
+      .page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 18px;
+        background: var(--paper);
+        color: var(--ink);
+        transition:
+          opacity 350ms ease,
+          visibility 350ms ease;
+      }
+
+      .page-loader.is-loaded {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loader-spinner {
+        width: 34px;
+        height: 34px;
+        border: 2px solid rgba(72, 83, 68, 0.2);
+        border-top-color: var(--moss);
+        border-radius: 50%;
+        animation: loader-spin 800ms linear infinite;
+      }
+
+      @keyframes loader-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      ::selection {
+        color: #fff;
+        background: var(--moss);
+      }
+
+      .eyebrow {
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      .serif {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        letter-spacing: -0.055em;
+      }
+
+      .site-nav {
+        transition:
+          background-color 250ms ease,
+          color 250ms ease,
+          box-shadow 250ms ease;
+      }
+
+      .site-nav.is-scrolled {
+        background: rgba(245, 243, 237, 0.94);
+        color: var(--ink);
+        box-shadow: 0 1px 0 rgba(37, 41, 35, 0.09);
+        backdrop-filter: blur(14px);
+      }
+
+      .site-nav.is-scrolled .nav-link {
+        color: #555950;
+      }
+
+      .nav-link {
+        transition: color 180ms ease;
+      }
+
+      .nav-link:hover {
+        color: #d3a27e;
+      }
+
+      .site-nav.is-scrolled .nav-link:hover {
+        color: var(--clay);
+      }
+
+      .sequence-section {
+        position: relative;
+        height: 1200vh;
+        background: #262820;
+      }
+
+      .hero-sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        min-height: 580px;
+        overflow: hidden;
+        isolation: isolate;
+        background: #2f302b;
+      }
+
+      #hero-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-shade {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, rgba(20, 23, 21, 0.58) 0%, rgba(20, 23, 21, 0.15) 57%, transparent 100%),
+          linear-gradient(0deg, rgba(20, 23, 21, 0.47) 0%, transparent 35%, rgba(20, 23, 21, 0.16) 100%);
+      }
+
+      .hero-copy,
+      .sequence-note,
+      .hero-bottom {
+        z-index: 2;
+      }
+
+      .sequence-note {
+        visibility: hidden;
+      }
+
+      .progress-track {
+        height: 2px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #d3a27e;
+        transform-origin: left center;
+      }
+
+      .image-zoom {
+        overflow: hidden;
+      }
+
+      .image-zoom img {
+        transition: transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+      }
+
+      .image-zoom:hover img {
+        transform: scale(1.045);
+      }
+
+      .property-card {
+        transition:
+          transform 250ms ease,
+          box-shadow 250ms ease;
+      }
+
+      .property-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 44px rgba(37, 41, 35, 0.09);
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .js-motion .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      .menu-toggle span {
+        transition:
+          transform 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .menu-toggle[aria-expanded="true"] span:first-child {
+        transform: translateY(4px) rotate(45deg);
+      }
+
+      .menu-toggle[aria-expanded="true"] span:last-child {
+        transform: translateY(-4px) rotate(-45deg);
+      }
+
+      @media (max-width: 767px) {
+        .sequence-section {
+          height: 460vh;
+        }
+
+        .hero-sticky {
+          min-height: 620px;
+        }
+
+        .hero-shade {
+          background:
+            linear-gradient(90deg, rgba(20, 23, 21, 0.49), rgba(20, 23, 21, 0.12)),
+            linear-gradient(0deg, rgba(20, 23, 21, 0.58), transparent 60%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="page-loader" class="page-loader" role="status" aria-live="polite">
+      <span class="loader-spinner" aria-hidden="true"></span>
+      <p class="eyebrow text-[10px]">Preparing Alder House</p>
+      <p id="loader-progress" class="text-xs text-ink/60">Loading media…</p>
+    </div>
+    <header
+      id="site-nav"
+      class="site-nav fixed inset-x-0 top-0 z-50 text-white"
+    >
+      <div class="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
+        <a href="#home" class="flex items-center gap-3" aria-label="Alder House home">
+          <span class="grid h-9 w-9 place-items-center border border-current/55">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
+              <path d="M4 19 12 5l8 14M7.2 13.5h9.6" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+          </span>
+          <span class="font-display text-[13px] font-semibold tracking-[0.18em]">ALDER HOUSE</span>
+        </a>
+
+        <nav class="hidden items-center gap-9 md:flex" aria-label="Main navigation">
+          <a class="nav-link text-sm text-white/85" href="#residences">Residences</a>
+          <a class="nav-link text-sm text-white/85" href="#story">Our approach</a>
+          <a class="nav-link text-sm text-white/85" href="#neighborhood">Neighborhood</a>
+          <a
+            href="#contact"
+            class="rounded-full border border-white/65 px-5 py-2.5 text-xs font-medium tracking-wide transition hover:border-white hover:bg-white hover:text-ink"
+          >
+            Book a visit <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle flex h-10 w-10 flex-col items-center justify-center gap-[6px] md:hidden"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="h-px w-5 bg-current"></span>
+          <span class="h-px w-5 bg-current"></span>
+        </button>
+      </div>
+      <nav
+        id="mobile-menu"
+        class="hidden border-t border-white/15 bg-[#252923]/95 px-6 pb-6 pt-3 text-white backdrop-blur-md md:hidden"
+        aria-label="Mobile navigation"
+      >
+        <a class="block py-3 text-sm" href="#residences">Residences</a>
+        <a class="block py-3 text-sm" href="#story">Our approach</a>
+        <a class="block py-3 text-sm" href="#neighborhood">Neighborhood</a>
+        <a class="block py-3 text-sm text-[#d3a27e]" href="#contact">Book a visit ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="sequence-section" aria-label="Alder House introduction">
+        <div class="hero-sticky">
+          <video
+            id="hero-video"
+            class="h-full w-full object-cover"
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Cinematic view of an Alder House residence"
+          >
+            <source src="video.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-shade"></div>
+          <div class="hero-copy absolute left-6 top-[29%] max-w-[720px] text-white sm:left-12 lg:left-[10%]">
+            <p class="eyebrow mb-6 text-[10px] font-medium text-white/75 sm:text-xs">
+              A collection of considered residences
+            </p>
+            <h1 class="serif max-w-[1100px] text-[clamp(3.2rem,7vw,7.4rem)] leading-[0.91]">
+              A quieter kind<br />of extraordinary.
+            </h1>
+            <p class="mt-7 max-w-md text-sm leading-7 text-white/80 sm:text-base">
+              A place to find your own pace. Thoughtfully made homes, rooted in nature and shaped around the way you live.
+            </p>
+            <a
+              href="#residences"
+              class="mt-9 inline-flex items-center gap-5 border-b border-white/60 pb-3 text-xs font-medium tracking-wide transition hover:border-white"
+            >
+              DISCOVER ALDER HOUSE
+              <span class="text-base" aria-hidden="true">↘</span>
+            </a>
+          </div>
+
+          <div class="sequence-note absolute bottom-[23%] left-6 max-w-sm text-white sm:left-12 lg:left-[10%]">
+            <p class="eyebrow mb-4 text-[10px] text-[#e2bd9e]">Considered from the ground up</p>
+            <p class="serif text-3xl leading-tight sm:text-4xl">Made with care.<br />Made to feel like yours.</p>
+          </div>
+
+          <div class="hero-bottom absolute inset-x-6 bottom-7 text-white sm:inset-x-12 lg:inset-x-[10%]">
+            <div class="mb-4 flex items-end justify-between gap-5">
+              <div>
+                <p class="eyebrow text-[9px] text-white/65">Alder House · Northwood</p>
+                <p class="mt-1 text-xs text-white/90">An entirely different kind of home.</p>
+              </div>
+              <p class="eyebrow whitespace-nowrap text-[9px] text-white/70">
+                <span id="video-current-time">00:00</span>
+                <span class="mx-1 text-white/40">/</span>
+                <span id="video-duration">00:00</span>
+              </p>
+            </div>
+            <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+            <div class="mt-3 flex items-center justify-between text-[9px] text-white/55">
+              <span>SCROLL TO EXPLORE</span>
+              <span>01 — 04</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-paper px-5 py-16 sm:px-8 lg:px-14 lg:py-20" aria-label="Alder House highlights">
+        <div class="mx-auto grid max-w-[1240px] grid-cols-2 gap-y-10 border-y border-ink/15 py-8 md:grid-cols-4 md:py-10">
+          <div class="reveal border-r border-ink/15 pr-4 md:pr-8">
+            <p class="serif text-4xl text-moss sm:text-5xl">24</p>
+            <p class="eyebrow mt-2 text-[9px] text-ink/55 sm:text-[10px]">Thoughtful homes</p>
+          </div>
+          <div class="reveal px-4 md:px-8">
+            <p class="serif text-4xl text-moss sm:text-5xl">1.2<span class="text-3xl">ac</span></p>
+            <p class="eyebrow mt-2 text-[9px] text-ink/55 sm:text-[10px]">Shared green space</p>
+          </div>
+          <div class="reveal border-r border-ink/15 pr-4 md:border-l md:px-8">
+            <p class="serif text-4xl text-moss sm:text-5xl">12<span class="text-3xl">min</span></p>
+            <p class="eyebrow mt-2 text-[9px] text-ink/55 sm:text-[10px]">From the city centre</p>
+          </div>
+          <div class="reveal px-4 md:pl-8">
+            <p class="serif text-4xl text-moss sm:text-5xl">A+</p>
+            <p class="eyebrow mt-2 text-[9px] text-ink/55 sm:text-[10px]">Energy performance</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="bg-paper px-5 pb-24 pt-12 sm:px-8 lg:px-14 lg:pb-36">
+        <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-24">
+          <div class="reveal">
+            <p class="eyebrow mb-6 text-[10px] text-clay">A little more room to breathe</p>
+            <h2 class="serif max-w-xl text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
+              More than a place to live.
+            </h2>
+          </div>
+          <div class="reveal max-w-xl lg:pb-2">
+            <p class="text-base leading-8 text-ink/70">
+              Home is the feeling you carry into the rest of your day. At Alder House, natural materials, thoughtful details and a little more room to breathe make space for the things that matter.
+            </p>
+            <a href="#neighborhood" class="mt-7 inline-flex items-center gap-4 text-sm font-medium text-moss">
+              Get to know the place <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="mx-auto mt-14 grid max-w-[1240px] gap-4 sm:grid-cols-12 sm:gap-6 lg:mt-20">
+          <div class="image-zoom reveal relative min-h-[330px] sm:col-span-8 sm:min-h-[490px]">
+            <img
+              class="absolute inset-0 h-full w-full object-cover"
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+              alt="Warm, natural textures in a considered contemporary living room"
+              loading="lazy"
+            />
+            <div class="absolute bottom-5 left-5 text-white sm:bottom-8 sm:left-8">
+              <p class="eyebrow text-[9px] text-white/75">A slower kind of morning</p>
+              <p class="serif mt-1 text-2xl sm:text-3xl">Space to just be.</p>
+            </div>
+          </div>
+          <div class="image-zoom reveal relative min-h-[260px] sm:col-span-4 sm:mb-14 sm:min-h-0">
+            <img
+              class="absolute inset-0 h-full w-full object-cover"
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+              alt="Sunlit architecture surrounded by greenery"
+              loading="lazy"
+            />
+            <span class="absolute bottom-5 left-5 text-[10px] tracking-wide text-white/90">DESIGNED TO BELONG</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="residences" class="bg-[#eae8df] px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+        <div class="mx-auto max-w-[1240px]">
+          <div class="reveal mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow mb-5 text-[10px] text-clay">Find your own kind of home</p>
+              <h2 class="serif text-5xl leading-none sm:text-6xl">The residences.</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-7 text-ink/65">
+              Room to gather. Space to retreat. Every home has its own way of making the everyday feel special.
+            </p>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-3">
+            <article class="property-card reveal bg-paper">
+              <div class="image-zoom relative aspect-[1.26]">
+                <img
+                  class="absolute inset-0 h-full w-full object-cover"
+                  src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+                  alt="Bright open-plan living and dining space"
+                  loading="lazy"
+                />
+                <span class="absolute left-4 top-4 bg-paper/90 px-3 py-1.5 text-[9px] tracking-[0.14em]">2 BEDROOMS</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="serif text-2xl">The Fern</h3>
+                    <p class="mt-1 text-xs text-ink/55">A garden-level home</p>
+                  </div>
+                  <span class="text-xs text-ink/60">From £485,000</span>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-[10px] text-ink/60">
+                  <span>86 m² <span class="mx-2">·</span> Private terrace</span>
+                  <a class="font-medium text-moss" href="#contact" aria-label="Enquire about The Fern">VIEW ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="property-card reveal bg-paper">
+              <div class="image-zoom relative aspect-[1.26]">
+                <img
+                  class="absolute inset-0 h-full w-full object-cover"
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+                  alt="Calm contemporary home opening onto a garden"
+                  loading="lazy"
+                />
+                <span class="absolute left-4 top-4 bg-paper/90 px-3 py-1.5 text-[9px] tracking-[0.14em]">3 BEDROOMS</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="serif text-2xl">The Rowan</h3>
+                    <p class="mt-1 text-xs text-ink/55">A light-filled townhouse</p>
+                  </div>
+                  <span class="text-xs text-ink/60">From £620,000</span>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-[10px] text-ink/60">
+                  <span>124 m² <span class="mx-2">·</span> West-facing garden</span>
+                  <a class="font-medium text-moss" href="#contact" aria-label="Enquire about The Rowan">VIEW ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="property-card reveal bg-paper">
+              <div class="image-zoom relative aspect-[1.26]">
+                <img
+                  class="absolute inset-0 h-full w-full object-cover"
+                  src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+                  alt="Elegant modern dining area with natural light"
+                  loading="lazy"
+                />
+                <span class="absolute left-4 top-4 bg-paper/90 px-3 py-1.5 text-[9px] tracking-[0.14em]">4 BEDROOMS</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="serif text-2xl">The Alder</h3>
+                    <p class="mt-1 text-xs text-ink/55">A home with room to grow</p>
+                  </div>
+                  <span class="text-xs text-ink/60">From £795,000</span>
+                </div>
+                <div class="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-[10px] text-ink/60">
+                  <span>168 m² <span class="mx-2">·</span> Double-aspect living</span>
+                  <a class="font-medium text-moss" href="#contact" aria-label="Enquire about The Alder">VIEW ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="mt-7 text-[10px] text-ink/45">Computer-generated imagery is indicative only. Prices and availability subject to change.</p>
+        </div>
+      </section>
+
+      <section id="neighborhood" class="bg-moss px-5 py-20 text-paper sm:px-8 lg:px-14 lg:py-28">
+        <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20">
+          <div class="reveal order-2 lg:order-1">
+            <p class="eyebrow mb-5 text-[10px] text-[#d3a27e]">A good place to put down roots</p>
+            <h2 class="serif max-w-lg text-5xl leading-[1.04] sm:text-6xl">Close to it all.<br />A world away.</h2>
+            <p class="mt-7 max-w-lg text-sm leading-7 text-white/70">
+              The best of both worlds: morning walks beneath the trees, neighbourhood favourites around the corner, and the city just a short ride away.
+            </p>
+            <div class="mt-9 space-y-0 border-t border-white/20">
+              <div class="flex items-center justify-between border-b border-white/20 py-4">
+                <span class="text-sm">Northwood station</span>
+                <span class="text-xs text-white/65">6 min walk</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/20 py-4">
+                <span class="text-sm">Woodland common</span>
+                <span class="text-xs text-white/65">2 min walk</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-white/20 py-4">
+                <span class="text-sm">Independent high street</span>
+                <span class="text-xs text-white/65">8 min walk</span>
+              </div>
+            </div>
+            <a href="#contact" class="mt-7 inline-flex items-center gap-4 text-sm text-white">
+              Explore the neighbourhood <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="image-zoom reveal order-1 relative min-h-[350px] lg:order-2 lg:min-h-[620px]">
+            <img
+              class="absolute inset-0 h-full w-full object-cover"
+              src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+              alt="A leafy walking path through the surrounding neighbourhood"
+              loading="lazy"
+            />
+            <div class="absolute bottom-5 left-5 bg-paper px-4 py-3 text-ink">
+              <p class="eyebrow text-[8px] text-ink/50">Your neighbourhood</p>
+              <p class="mt-1 text-xs">Northwood, London</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-paper px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+        <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
+          <div class="image-zoom reveal relative min-h-[350px] sm:min-h-[510px]">
+            <img
+              class="absolute inset-0 h-full w-full object-cover"
+              src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+              alt="Quiet living space with natural finishes and garden views"
+              loading="lazy"
+            />
+            <span class="absolute bottom-5 left-5 text-[9px] tracking-[0.16em] text-white">MADE FOR EVERYDAY LIVING</span>
+          </div>
+          <div class="reveal">
+            <p class="eyebrow mb-5 text-[10px] text-clay">Good by nature</p>
+            <h2 class="serif max-w-xl text-5xl leading-[1.03] sm:text-6xl">Thoughtful in every detail.</h2>
+            <p class="mt-7 max-w-lg text-sm leading-7 text-ink/65">
+              Beauty should feel good, and do good. We chose natural finishes, energy-conscious design and enduring materials that feel as right tomorrow as they do today.
+            </p>
+            <div class="mt-8 grid max-w-lg grid-cols-2 gap-x-6 gap-y-7 border-t border-ink/15 pt-7">
+              <div>
+                <p class="serif text-2xl">Naturally light</p>
+                <p class="mt-2 text-xs leading-5 text-ink/55">Thoughtful orientation and generous glazing.</p>
+              </div>
+              <div>
+                <p class="serif text-2xl">Well considered</p>
+                <p class="mt-2 text-xs leading-5 text-ink/55">Efficient homes, designed with tomorrow in mind.</p>
+              </div>
+              <div>
+                <p class="serif text-2xl">Built to last</p>
+                <p class="mt-2 text-xs leading-5 text-ink/55">Honest materials chosen to age beautifully.</p>
+              </div>
+              <div>
+                <p class="serif text-2xl">Made for you</p>
+                <p class="mt-2 text-xs leading-5 text-ink/55">Spaces that feel like home from day one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="bg-[#eae8df] px-5 py-20 sm:px-8 lg:px-14 lg:py-28">
+        <div class="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-24">
+          <div class="reveal">
+            <p class="eyebrow mb-5 text-[10px] text-clay">Come and see for yourself</p>
+            <h2 class="serif max-w-xl text-5xl leading-[1.04] sm:text-6xl">Your next chapter starts here.</h2>
+            <p class="mt-6 max-w-md text-sm leading-7 text-ink/65">
+              Tell us a little about what you’re looking for. Our team would love to show you around.
+            </p>
+            <div class="mt-9 border-t border-ink/15 pt-6">
+              <p class="eyebrow text-[9px] text-ink/50">Prefer a conversation?</p>
+              <a class="mt-2 inline-block text-lg text-moss" href="tel:+442079460280">+44 (0)20 7946 0280</a>
+            </div>
+          </div>
+          <form id="enquiry-form" class="reveal space-y-5" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="block text-xs text-ink/65">
+                First name
+                <input
+                  class="mt-2 block w-full border-b border-ink/25 bg-transparent px-0 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-moss"
+                  type="text"
+                  name="firstName"
+                  autocomplete="given-name"
+                  placeholder="Your first name"
+                  required
+                />
+              </label>
+              <label class="block text-xs text-ink/65">
+                Last name
+                <input
+                  class="mt-2 block w-full border-b border-ink/25 bg-transparent px-0 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-moss"
+                  type="text"
+                  name="lastName"
+                  autocomplete="family-name"
+                  placeholder="Your last name"
+                  required
+                />
+              </label>
+            </div>
+            <label class="block text-xs text-ink/65">
+              Email address
+              <input
+                class="mt-2 block w-full border-b border-ink/25 bg-transparent px-0 py-3 text-sm text-ink outline-none transition placeholder:text-ink/35 focus:border-moss"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </label>
+            <label class="block text-xs text-ink/65">
+              I’m interested in
+              <select
+                class="mt-2 block w-full border-b border-ink/25 bg-transparent px-0 py-3 text-sm text-ink outline-none focus:border-moss"
+                name="interest"
+                required
+              >
+                <option value="">Choose a residence</option>
+                <option>The Fern — 2 bedrooms</option>
+                <option>The Rowan — 3 bedrooms</option>
+                <option>The Alder — 4 bedrooms</option>
+              </select>
+            </label>
+            <label class="flex items-start gap-3 pt-1 text-[11px] leading-5 text-ink/55">
+              <input class="mt-1 accent-moss" type="checkbox" name="consent" required />
+              <span>I agree to be contacted about Alder House and have read the privacy notice.</span>
+            </label>
+            <button
+              class="inline-flex items-center gap-5 rounded-full bg-moss px-6 py-3.5 text-xs font-medium text-white transition hover:bg-ink"
+              type="submit"
+            >
+              SEND ENQUIRY <span aria-hidden="true">↗</span>
+            </button>
+            <p id="form-message" class="min-h-5 text-xs text-moss" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-[#252923] px-5 py-10 text-paper sm:px-8 lg:px-14">
+      <div class="mx-auto flex max-w-[1240px] flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <a href="#home" class="flex items-center gap-3">
+            <span class="grid h-9 w-9 place-items-center border border-white/40">
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
+                <path d="M4 19 12 5l8 14M7.2 13.5h9.6" stroke="currentColor" stroke-width="1.35" />
+              </svg>
+            </span>
+            <span class="font-display text-[12px] font-semibold tracking-[0.18em]">ALDER HOUSE</span>
+          </a>
+          <p class="mt-4 text-[10px] text-white/45">A quieter kind of extraordinary.</p>
+        </div>
+        <div class="flex flex-wrap gap-x-6 gap-y-3 text-[10px] text-white/55">
+          <a class="transition hover:text-white" href="#residences">Residences</a>
+          <a class="transition hover:text-white" href="#story">Our approach</a>
+          <a class="transition hover:text-white" href="#neighborhood">Neighborhood</a>
+          <a class="transition hover:text-white" href="#contact">Contact</a>
+          <span>© <span id="current-year"></span> Alder House</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      (() => {
+        const video = document.getElementById("hero-video");
+        const currentVideoTime = document.getElementById("video-current-time");
+        const videoDuration = document.getElementById("video-duration");
+        const progressFill = document.getElementById("progress-fill");
+        const pageLoader = document.getElementById("page-loader");
+        const loaderProgress = document.getElementById("loader-progress");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let seekRequest;
+        let pendingVideoTime = null;
+        let motionTimeline;
+
+        document.documentElement.classList.add("js-motion");
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        function formatTime(seconds) {
+          const totalSeconds = Math.floor(seconds || 0);
+          const minutes = Math.floor(totalSeconds / 60);
+          const remainingSeconds = totalSeconds % 60;
+          return `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+        }
+
+        function updateVideoTime() {
+          currentVideoTime.textContent = formatTime(video.currentTime);
+          videoDuration.textContent = formatTime(video.duration);
+        }
+
+        function seekVideo(progress) {
+          if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+
+          pendingVideoTime = Math.min(video.duration - 0.001, Math.max(0, video.duration * progress));
+          scheduleVideoSeek();
+        }
+
+        function scheduleVideoSeek() {
+          if (seekRequest || video.seeking || pendingVideoTime === null) return;
+
+          seekRequest = requestAnimationFrame(() => {
+            seekRequest = null;
+            if (video.seeking || pendingVideoTime === null) return;
+
+            const targetTime = pendingVideoTime;
+            pendingVideoTime = null;
+            if (Math.abs(video.currentTime - targetTime) >= 0.03) video.currentTime = targetTime;
+          });
+        }
+
+        video.addEventListener("loadedmetadata", updateVideoTime);
+        video.addEventListener("timeupdate", updateVideoTime);
+        video.addEventListener("seeked", () => {
+          updateVideoTime();
+          scheduleVideoSeek();
+        });
+
+        function preloadPageImages() {
+          const pageImages = Array.from(document.images);
+          const totalAssets = pageImages.length + 1;
+          let completedAssets = 0;
+          let failedAssets = 0;
+
+          function finishAsset(loaded, source) {
+            completedAssets += 1;
+            if (!loaded) {
+              failedAssets += 1;
+              console.warn(`Unable to load media: ${source}`);
+            }
+            loaderProgress.textContent = `Loading media ${completedAssets} / ${totalAssets}`;
+          }
+
+          function loadImage(image) {
+            return new Promise((resolve) => {
+              let settled = false;
+              const finish = (loaded) => {
+                if (settled) return;
+                settled = true;
+                image.onload = null;
+                image.onerror = null;
+                finishAsset(loaded, image.currentSrc || image.src);
+                resolve();
+              };
+
+              image.onload = () => finish(true);
+              image.onerror = () => finish(false);
+              image.loading = "eager";
+
+              if (image.complete) finish(image.naturalWidth > 0);
+            });
+          }
+
+          const pageImageLoads = pageImages.map((image) => loadImage(image));
+          const videoLoad = new Promise((resolve) => {
+            let settled = false;
+            let noSourceTimer;
+            let loadTimeout;
+            const finish = (loaded) => {
+              if (settled) return;
+              settled = true;
+              window.clearTimeout(noSourceTimer);
+              window.clearTimeout(loadTimeout);
+              video.removeEventListener("loadeddata", onLoaded);
+              video.removeEventListener("error", onError);
+              finishAsset(loaded, "video.mp4");
+              resolve();
+            };
+            const onLoaded = () => finish(true);
+            const onError = () => finish(false);
+
+            video.addEventListener("loadeddata", onLoaded);
+            video.addEventListener("error", onError);
+            if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) finish(true);
+            else {
+              noSourceTimer = window.setTimeout(() => {
+                if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) finish(false);
+              }, 1000);
+              loadTimeout = window.setTimeout(
+                () => finish(video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA),
+                30000
+              );
+            }
+          });
+
+          return Promise.all([...pageImageLoads, videoLoad]).then(() => {
+            loaderProgress.textContent = failedAssets
+              ? `Continuing with ${failedAssets} media asset${failedAssets === 1 ? "" : "s"} unavailable`
+              : "All media ready";
+            document.documentElement.classList.remove("is-loading");
+            pageLoader.classList.add("is-loaded");
+          });
+        }
+
+        preloadPageImages().then(() => {
+          seekVideo(prefersReducedMotion ? 1 : 0);
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        });
+
+        const navigation = document.getElementById("site-nav");
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        function closeMenu() {
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation menu");
+          mobileMenu.classList.add("hidden");
+        }
+
+        menuToggle.addEventListener("click", () => {
+          const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+          menuToggle.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+          mobileMenu.classList.toggle("hidden", isExpanded);
+        });
+
+        mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+        window.addEventListener(
+          "scroll",
+          () => navigation.classList.toggle("is-scrolled", window.scrollY > 24),
+          { passive: true }
+        );
+
+        const form = document.getElementById("enquiry-form");
+        const formMessage = document.getElementById("form-message");
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) {
+            formMessage.textContent = "Please complete the required fields to continue.";
+            return;
+          }
+          formMessage.textContent = "Thanks for your interest. This demo form is not connected yet—please call us to continue.";
+          form.reset();
+        });
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+
+          if (!prefersReducedMotion) {
+            motionTimeline = gsap.timeline({
+              scrollTrigger: {
+                trigger: "#home",
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.1,
+                onUpdate: (self) => {
+                  progressFill.style.width = `${(self.progress * 100).toFixed(1)}%`;
+                },
+              },
+            });
+
+            const playhead = { progress: 0 };
+            motionTimeline.to(
+              playhead,
+              {
+                progress: 1,
+                duration: 1,
+                ease: "none",
+                onUpdate: () => seekVideo(playhead.progress),
+              },
+              0
+            );
+            motionTimeline.to(".hero-copy", { autoAlpha: 0, y: -24, duration: 0.12 }, 0.12);
+            motionTimeline.to(".sequence-note", { autoAlpha: 1, y: -8, duration: 0.1 }, 0.27);
+            motionTimeline.to(".sequence-note", { autoAlpha: 0, duration: 0.08 }, 0.82);
+
+            gsap.utils.toArray(".reveal").forEach((element) => {
+              gsap.to(element, {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.8,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: element,
+                  start: "top 88%",
+                  once: true,
+                },
+              });
+            });
+          } else {
+            gsap.set(".hero-copy, .sequence-note", { clearProps: "all" });
+            document.querySelectorAll(".reveal").forEach((element) => {
+              element.style.opacity = "1";
+              element.style.transform = "none";
+            });
+            progressFill.style.width = "100%";
+          }
+        } else {
+          document.documentElement.classList.remove("js-motion");
+        }
+      })();
+    </script>
+  </body>
+</html>
